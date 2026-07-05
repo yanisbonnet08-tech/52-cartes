@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>52 Cartes · Répertoire</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="52 Cartes">
+<meta name="theme-color" content="#0f0e0d">
+
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%230f0e0d'/><rect x='58' y='42' width='64' height='90' rx='9' fill='none' stroke='%23d4a574' stroke-width='4'/><text x='90' y='104' font-family='Georgia,serif' font-size='52' font-weight='700' text-anchor='middle' fill='%23d4a574'>52</text></svg>">
+
+<style>
+:root {
+  --bg: #0f0e0d;
+  --bg-elev: #1a1816;
+  --bg-card: #211e1c;
+  --border: #2e2a27;
+  --text: #ede8e1;
+  --text-dim: #8a8278;
+  --accent: #d4a574;
+  --accent-soft: #3a2e23;
+  --green: #7ab87a;
+  --orange: #d99b66;
+  --red: #c47070;
+  --purple: #9b8ec7;
+  --blue: #7aa0c4;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+  padding: calc(var(--safe-top) + 20px) 16px calc(var(--safe-bottom) + 40px);
+  overscroll-behavior-y: none;
+}
+
+.install-banner {
+  background: linear-gradient(135deg, var(--accent-soft), transparent);
+  border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px;
+  margin-bottom: 20px; font-size: 13px; color: var(--text);
+}
+.install-banner strong { color: var(--accent); display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.install-banner ol { padding-left: 20px; margin-top: 6px; }
+.install-banner li { margin-bottom: 3px; color: var(--text-dim); }
+.install-banner li span { color: var(--text); }
+@media all and (display-mode: standalone) { .install-banner { display: none; } }
+
+header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 22px; }
+.eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 600; }
+h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; line-height: 1.15; }
+.subtitle { color: var(--text-dim); font-size: 13px; }
+
+.filter-group { margin-bottom: 14px; }
+.filters-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; font-weight: 600; }
+.filters { margin-left: -16px; margin-right: -16px; padding: 0 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.filters-row { display: flex; gap: 8px; padding-bottom: 4px; width: max-content; }
+.chip {
+  display: block; color: var(--text); font-size: 13px; padding: 8px 14px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+  white-space: nowrap; font-weight: 500; cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.filter-meta { font-size: 11px; color: var(--text-dim); margin: 4px 0 20px; min-height: 14px; }
+
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; cursor: pointer; transition: border-color 0.15s, transform 0.08s;
+}
+.card:active { transform: scale(0.99); border-color: var(--accent); }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.card-name { font-weight: 600; font-size: 16px; color: var(--text); flex: 1; }
+.card-arrow { color: var(--text-dim); font-size: 18px; line-height: 1; margin-top: 2px; }
+.card-badges { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 10px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+.badge-meta { background: var(--bg-elev); color: var(--text-dim); }
+.badge-diff-facile { background: rgba(122,184,122,0.15); color: var(--green); border: 1px solid rgba(122,184,122,0.3); }
+.badge-diff-moyen { background: rgba(217,155,102,0.15); color: var(--orange); border: 1px solid rgba(217,155,102,0.3); }
+.badge-diff-expert { background: rgba(196,112,112,0.15); color: var(--red); border: 1px solid rgba(196,112,112,0.3); }
+.badge-note { background: rgba(155,142,199,0.13); color: var(--purple); border: 1px solid rgba(155,142,199,0.28); }
+.card-pitch { color: var(--text-dim); font-size: 13px; line-height: 1.45; }
+
+footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 11px; }
+.empty { text-align: center; color: var(--text-dim); font-size: 14px; padding: 40px 0; font-style: italic; }
+
+/* MODALE */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+  z-index: 100; display: none; opacity: 0; transition: opacity 0.2s;
+  padding: calc(var(--safe-top) + 20px) 12px calc(var(--safe-bottom) + 20px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.modal-overlay.open { display: flex; opacity: 1; align-items: flex-start; justify-content: center; }
+.modal {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+  max-width: 560px; width: 100%; margin: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  transform: translateY(10px); transition: transform 0.2s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-head {
+  position: sticky; top: 0; background: var(--bg-elev); border-bottom: 1px solid var(--border);
+  padding: 18px 20px 14px; border-radius: 16px 16px 0 0; z-index: 2;
+}
+.modal-close {
+  position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
+  font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.modal-eyebrow { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+.modal-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 700; padding-right: 36px; line-height: 1.15; }
+.modal-badges { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.modal-body { padding: 18px 20px 24px; }
+.modal-section { margin-bottom: 20px; }
+.modal-section:last-child { margin-bottom: 0; }
+.modal-section h3 {
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 8px; font-weight: 700;
+}
+.modal-section p { font-size: 14px; color: var(--text); line-height: 1.55; }
+.modal-section ol, .modal-section ul { padding-left: 20px; }
+.modal-section ol li { font-size: 14px; color: var(--text); line-height: 1.5; margin-bottom: 7px; }
+.modal-section ol li::marker { color: var(--accent); font-weight: 700; }
+.tip { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 4px; padding: 12px 14px; font-size: 13.5px; color: var(--text); line-height: 1.5; }
+.tip strong { color: var(--accent); }
+.variant { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; color: var(--text-dim); line-height: 1.5; }
+.variant strong { color: var(--text); }
+.matos { font-size: 13px; color: var(--purple); background: rgba(155,142,199,0.08); border: 1px solid rgba(155,142,199,0.25); border-radius: 8px; padding: 10px 12px; line-height: 1.45; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Un paquet de 52 cartes</div>
+  <h1>Répertoire des jeux</h1>
+  <p class="subtitle">Tout ce qu'on peut jouer avec un jeu classique. Tape sur un jeu pour les règles complètes.</p>
+</header>
+
+<div class="filter-group">
+  <div class="filters-label">Famille de jeu</div>
+  <div class="filters"><div class="filters-row" id="catFilters"></div></div>
+</div>
+
+<div class="filter-group">
+  <div class="filters-label">Nombre de joueurs</div>
+  <div class="filters"><div class="filters-row" id="playerFilters"></div></div>
+</div>
+
+<div class="filter-meta" id="filterMeta"></div>
+
+<div class="cards" id="cards"></div>
+<div class="empty" id="empty" style="display:none;">Aucun jeu pour cette combinaison. Élargis les filtres.</div>
+
+<footer>52 Cartes · v1</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button class="modal-close" id="modalClose" aria-label="Fermer">✕</button>
+      <div class="modal-eyebrow" id="modalCat"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-badges" id="modalBadges"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const CATS = {
+  plis:    "🃏 Plis & contrats",
+  combi:   "🧩 Combinaisons",
+  speed:   "⚡ Rapidité & réflexe",
+  bluff:   "🎭 Bluff & défausse",
+  ambiance:"🎉 Ambiance & soirée",
+  boire:   "🍻 Jeux à boire",
+  casino:  "🎰 Pari & casino",
+  solo:    "♠ Solo (réussites)",
+};
+
+const PLAYER_BUCKETS = {
+  solo:  { label: "Solo", test: g => g.pmin <= 1 && g.pmax >= 1 },
+  duo:   { label: "2 joueurs", test: g => g.pmin <= 2 && g.pmax >= 2 },
+  small: { label: "3–4", test: g => g.pmin <= 4 && g.pmax >= 3 },
+  group: { label: "5 et +", test: g => g.pmax >= 5 },
+};
+
+const GAMES = [
+  // ───────── PLIS & CONTRATS ─────────
+  {
+    id:"belote", cat:"plis", pmin:4, pmax:4, joueurs:"4 (2 éq.)", duree:"30–45 min", diff:"moyen",
+    note:"Jeu de 32 : retire les 2 à 6",
+    pitch:"Le monument du jeu de cartes français. Par équipes de 2, on remplit un contrat en remportant des plis à l'atout.",
+    but:"Marquer plus de points que l'équipe adverse en remportant des plis, en atteignant au moins 82 points sur les 162 en jeu.",
+    deroule:[
+      "Retire les 2, 3, 4, 5, 6 pour obtenir un jeu de 32 cartes (du 7 à l'As). 4 joueurs, 2 équipes en croix.",
+      "Distribue 5 cartes par joueur, retourne une carte : sa couleur est l'atout proposé. Chaque joueur peut « prendre » cet atout ou « passer ».",
+      "L'équipe qui prend s'engage à faire au moins 82 points. On finit de distribuer (3 cartes chacun).",
+      "On joue en tournant : chacun pose une carte, il faut fournir la couleur demandée, couper à l'atout si on ne l'a pas.",
+      "Valeurs à l'atout : Valet 20, 9 vaut 14, As 11, 10 vaut 10, Roi 4, Dame 3. Hors atout : As 11, 10 vaut 10, Roi 4, Dame 3, Valet 2.",
+      "Roi + Dame d'atout dans la même main = « belote-rebelote », 20 points bonus. Le dernier pli (« dix de der ») vaut 10."
+    ],
+    variante:"La coinche (belote coinchée) ajoute des enchères : on annonce le nombre de points visés, l'adversaire peut « coincher » pour parier l'échec. Version plus stratégique.",
+    astuce:"Communique avec ton partenaire par tes cartes, jamais par la parole. Garder ses atouts maîtres pour la fin d'un pli décisif fait toute la différence."
+  },
+  {
+    id:"dame-pique", cat:"plis", pmin:3, pmax:5, joueurs:"4 idéal", duree:"30 min", diff:"moyen",
+    pitch:"Le jeu de Windows ! Un jeu de plis à l'envers : on cherche à NE PAS ramasser les cœurs ni la dame de pique.",
+    but:"Avoir le MOINS de points de pénalité possible. Chaque cœur vaut 1 point, la dame de pique en vaut 13.",
+    deroule:[
+      "52 cartes, 4 joueurs, toutes les cartes distribuées (13 chacun). Ordre : 2 (faible) à As (fort).",
+      "Chacun choisit 3 cartes à passer à un voisin (gauche, puis droite, puis en face aux manches suivantes).",
+      "Le détenteur du 2 de trèfle ouvre le premier pli. On doit fournir la couleur demandée.",
+      "On ne peut entamer avec un cœur que si les cœurs sont « ouverts » (déjà tombés faute de pouvoir suivre).",
+      "À la fin, chacun compte ses pénalités. On joue jusqu'à ce qu'un joueur atteigne 100 : le meilleur (moins de points) gagne."
+    ],
+    variante:"« Faire chou blanc » (shoot the moon) : si tu ramasses TOUS les cœurs + la dame de pique (26 pts), ce sont les adversaires qui prennent 26 points chacun. Pari risqué mais dévastateur.",
+    astuce:"Débarrasse-toi de tes piques hauts (As, Roi) tôt pour ne pas être coincé à ramasser la dame. Garde des petites cartes pour te défausser sans risque."
+  },
+  {
+    id:"president", cat:"plis", pmin:3, pmax:8, joueurs:"3–8", duree:"20–40 min", diff:"facile",
+    pitch:"Aussi appelé Trou du cul. Se débarrasser de ses cartes le plus vite possible pour devenir Président et humilier le dernier.",
+    but:"Être le premier à se défausser de toutes ses cartes. Le premier est Président, le dernier est le Trou du cul.",
+    deroule:[
+      "52 cartes distribuées à tous. Ordre de force : 3 (faible), 4, 5… jusqu'au 2 (le plus fort, au-dessus de l'As).",
+      "Le premier joueur pose une carte, une paire ou un brelan. Chacun doit surenchérir avec la même quantité de cartes mais plus fortes, ou passer.",
+      "Quand tout le monde passe, le dernier à avoir posé remporte le tour, ramasse rien, et relance ce qu'il veut.",
+      "Le premier à vider sa main devient Président pour la manche suivante, le dernier devient Trou du cul.",
+      "À la manche d'après, le Trou du cul donne ses 2 meilleures cartes au Président, qui lui rend 2 cartes dont il ne veut pas."
+    ],
+    variante:"Le 2 « nettoie » (fait sauter le tour). Deux cartes identiques posées coup sur coup peuvent aussi couper le jeu. Version Président-Menteur : on annonce ses cartes face cachée, avec bluff.",
+    astuce:"Garde tes 2 et tes cartes fortes pour reprendre la main au bon moment. Ne gaspille pas un brelan de Rois quand une simple carte moyenne suffit à passer."
+  },
+  {
+    id:"whist", cat:"plis", pmin:4, pmax:4, joueurs:"4 (2 éq.)", duree:"30 min", diff:"moyen",
+    pitch:"L'ancêtre anglais du bridge, mais sans enchères compliquées. Pur jeu de plis à l'atout, élégant et rapide à apprendre.",
+    but:"Remporter, avec son partenaire, plus de plis que l'équipe adverse.",
+    deroule:[
+      "52 cartes, 4 joueurs en 2 équipes croisées, 13 cartes chacun.",
+      "La toute dernière carte distribuée est retournée : sa couleur devient l'atout pour la manche.",
+      "Le joueur à gauche du donneur entame. On doit fournir la couleur demandée, ou couper/se défausser sinon.",
+      "La carte la plus forte de la couleur demandée (ou le plus fort atout) remporte le pli et relance.",
+      "Chaque équipe compte ses plis. Au-delà de 6 plis, chaque pli supplémentaire rapporte 1 point. On joue en général jusqu'à 5 ou 7 points."
+    ],
+    variante:"Le Whist « à la couleur » où l'atout est choisi plutôt que retourné. Bon tremplin avant de se lancer dans le bridge.",
+    astuce:"Compte les atouts déjà tombés : savoir combien il en reste et chez qui est la clé pour dominer la fin de manche."
+  },
+  {
+    id:"barbu", cat:"plis", pmin:4, pmax:4, joueurs:"4", duree:"45–60 min", diff:"expert",
+    note:"Souvent joué à 32 cartes",
+    pitch:"Une série de contrats où le but change à chaque manche : tantôt éviter les plis, tantôt éviter le Roi de cœur (le « barbu »).",
+    but:"Terminer la série de contrats avec le meilleur score total (souvent le moins de points négatifs).",
+    deroule:[
+      "4 joueurs, chacun sera « meneur » à tour de rôle et choisit un contrat parmi une liste imposée.",
+      "Contrats classiques : ne pas faire de plis, ne pas ramasser de cœurs, ne pas prendre les dames, ne pas prendre le Roi de cœur (le barbu), ne pas faire les 2 derniers plis, la « réussite »…",
+      "Chaque contrat évité rapporte, chaque pénalité ramassée coûte des points.",
+      "Le dernier contrat, la « générale » ou « salade », combine toutes les interdictions à la fois.",
+      "Chacun a mené tous ses contrats une fois : on additionne, le meilleur total gagne."
+    ],
+    variante:"On peut ajouter le « domino/réussite » (se débarrasser de ses cartes en montant des suites) pour varier entre les manches négatives.",
+    astuce:"Jeu exigeant : mémorise quel contrat est en cours à chaque manche, car une même carte est un cadeau ou un poison selon le but du moment."
+  },
+  {
+    id:"ascenseur", cat:"plis", pmin:3, pmax:7, joueurs:"3–7", duree:"30–45 min", diff:"moyen",
+    pitch:"Aussi appelé Rikiki. On monte puis on descend le nombre de cartes distribuées, et il faut réussir EXACTEMENT le nombre de plis annoncé.",
+    but:"Marquer un maximum de points en réalisant pile le nombre de plis qu'on a annoncé à chaque manche — ni plus, ni moins.",
+    deroule:[
+      "La distribution évolue : 1 carte à la manche 1, 2 à la manche 2… jusqu'au maximum possible, puis on redescend jusqu'à 1 (l'« ascenseur »).",
+      "Après chaque donne, on retourne une carte : sa couleur est l'atout de la manche.",
+      "Chacun annonce combien de plis il compte remporter (de 0 au nombre de cartes en main).",
+      "Règle clé : le dernier à annoncer ne peut pas faire coïncider le total des annonces avec le nombre de plis en jeu — il y aura donc toujours au moins un raté.",
+      "On joue les plis (fournir la couleur, couper à l'atout). Contrat réussi PILE = points bonus (ex. 10 + 5 par pli) ; contrat manqué = pénalité selon l'écart. Meilleur score final gagne."
+    ],
+    variante:"Existe en version 32 cartes. Variante « vache » : la contrainte du dernier annonceur rend chaque manche piégeuse. On peut jouer plusieurs manches au maximum de cartes.",
+    astuce:"Annoncer 0 et le tenir est souvent plus dur qu'il n'y paraît. Être dernier à parler donne de l'info sur les autres, mais t'impose la contrainte : anticipe tes plis dès la distribution."
+  },
+
+  // ───────── COMBINAISONS ─────────
+  {
+    id:"rami", cat:"combi", pmin:2, pmax:5, joueurs:"2–5", duree:"30–45 min", diff:"moyen",
+    note:"2 jeux de 52 + jokers conseillés",
+    pitch:"Le grand classique familial. Former des combinaisons (suites et brelans) pour se débarrasser de toutes ses cartes.",
+    but:"Poser toutes ses cartes en combinaisons valides avant les autres, et finir avec le moins de points en main.",
+    deroule:[
+      "13 cartes par joueur. Le reste forme la pioche ; on retourne une carte pour lancer la défausse.",
+      "À ton tour : pioche une carte (pioche ou défausse), pose des combinaisons si tu peux, puis défausse une carte.",
+      "Combinaisons valides : le brelan/carré (3-4 cartes de même valeur, couleurs différentes) et la suite (3+ cartes qui se suivent, même couleur).",
+      "Pour « ouvrir » (poser pour la première fois), il faut souvent totaliser au moins 51 points de combinaisons.",
+      "Le joker remplace n'importe quelle carte. Premier à tout poser = fin de manche ; les autres comptent leurs cartes restantes en points de pénalité."
+    ],
+    variante:"Le Gin-Rami est la version à 2 joueurs, plus nerveuse (voir fiche dédiée). La Canasta est une extension avec des « canastas » de 7 cartes.",
+    astuce:"Ne pose pas trop tôt : garder tes combinaisons en main te laisse de la flexibilité et empêche les adversaires de savoir ce que tu construis."
+  },
+  {
+    id:"gin-rami", cat:"combi", pmin:2, pmax:2, joueurs:"2", duree:"20 min", diff:"moyen",
+    pitch:"Le duel de rami. Plus rapide et tactique : on cherche à « fermer » sa main avant l'autre en minimisant ses cartes isolées.",
+    but:"Réduire ses cartes non combinées (le « deadwood ») à 10 points ou moins pour « toquer », ou à zéro pour un « gin ».",
+    deroule:[
+      "10 cartes chacun. Une carte est retournée pour lancer la défausse, le reste est la pioche.",
+      "À ton tour : prends la carte de la défausse ou pioche, puis défausse une carte.",
+      "Tu formes des suites et des brelans en main, sans les poser tant que tu ne clôtures pas.",
+      "Dès que tes cartes isolées valent 10 points ou moins, tu peux « toquer » (frapper la table) pour arrêter la manche.",
+      "On compare les deadwood : l'écart en points est marqué. Un « gin » (zéro carte isolée) donne un gros bonus. On joue jusqu'à 100."
+    ],
+    variante:"Le « big gin » (11 cartes toutes combinées) rapporte encore plus. Version Oklahoma : la carte retournée fixe la limite du deadwood pour toquer.",
+    astuce:"Surveille la défausse de l'adversaire : ce qu'il prend et ce qu'il jette trahit ses combinaisons. Toquer tôt avec un petit deadwood est souvent plus sûr que viser le gin parfait."
+  },
+  {
+    id:"kems", cat:"combi", pmin:4, pmax:4, joueurs:"4 (2 éq.)", duree:"15–20 min", diff:"facile",
+    pitch:"Le jeu culte des années 2000. Réunir 4 cartes identiques et faire un signe secret à ton coéquipier pour qu'il crie « Kems ! » avant les autres.",
+    but:"Être la première équipe dont un membre crie « Kems » quand son partenaire a réuni un carré.",
+    deroule:[
+      "Avant de jouer, chaque binôme convient EN SECRET d'un signe discret (clin d'œil, toucher son nez, tirer la langue…).",
+      "On distribue 4 cartes par joueur, 4 cartes sont posées face visible au centre.",
+      "Tous en même temps, chacun peut échanger une de ses cartes contre une du centre, en boucle et sans temps mort.",
+      "Dès qu'un joueur a 4 cartes identiques, il fait discrètement son signe à son partenaire.",
+      "Si le partenaire le repère et crie « Kems ! », l'équipe marque. Si un adversaire a percé le signe, il crie « Contre-Kems ! » et vole le point."
+    ],
+    variante:"On renouvelle les cartes du centre quand tout le monde est bloqué. On peut interdire de fixer son partenaire pour corser la discrétion.",
+    astuce:"Le vrai jeu, c'est le bluff visuel : fais de faux signes pour semer les adversaires, et choisis un signe naturel que tu peux faire sans attirer l'attention."
+  },
+  {
+    id:"canasta", cat:"combi", pmin:2, pmax:4, joueurs:"4 idéal (2 éq.)", duree:"45–60 min", diff:"expert",
+    note:"2 jeux de 52 + 4 jokers",
+    pitch:"Un rami sud-américain sophistiqué où l'objectif ultime est de monter une « canasta » : une combinaison de 7 cartes de même valeur.",
+    but:"Marquer le plus de points en posant des combinaisons, en visant les canastas (7 cartes) qui rapportent d'énormes bonus.",
+    deroule:[
+      "Deux jeux de 52 + jokers mélangés. 11 cartes par joueur. Les 2 et les jokers sont des « jokers » remplaçables.",
+      "À ton tour : pioche (ou prends toute la défausse sous conditions), pose des combinaisons de même valeur (min. 3 cartes), défausse.",
+      "Une combinaison « pure » n'a pas de joker ; une « mixte » en contient. À 7 cartes, elle devient une canasta.",
+      "Une canasta pure vaut ~500 points, une mixte ~300. Impossible de « fermer » sans au moins une canasta.",
+      "La manche s'arrête quand un joueur pose toutes ses cartes. On compte, et on joue généralement jusqu'à 5000 points."
+    ],
+    variante:"De nombreuses variantes régionales (Canasta américaine, uruguayenne). La règle de la prise de défausse change beaucoup la stratégie.",
+    astuce:"La pile de défausse est un trésor : réussir à la « prendre » entière peut te donner une dizaine de cartes d'un coup. Bloque-la en défaussant des cartes que l'adversaire ne peut pas récupérer."
+  },
+
+  // ───────── RAPIDITÉ & RÉFLEXE ─────────
+  {
+    id:"bataille", cat:"speed", pmin:2, pmax:2, joueurs:"2", duree:"10–20 min", diff:"facile",
+    pitch:"Le tout premier jeu de cartes qu'on apprend enfant. La plus haute carte remporte le pli. Zéro réflexion, 100 % hasard.",
+    but:"Remporter toutes les cartes du paquet adverse.",
+    deroule:[
+      "Distribue les 52 cartes en deux paquets égaux, faces cachées, un par joueur.",
+      "Chacun retourne simultanément sa carte du dessus. La plus forte remporte les deux cartes.",
+      "En cas d'égalité, c'est la « bataille » : chaque joueur pose une carte face cachée puis une face visible ; la plus forte rafle tout.",
+      "On récupère les cartes gagnées sous son paquet.",
+      "Le jeu s'arrête quand un joueur a récupéré toutes les cartes."
+    ],
+    variante:"Pour raccourcir, joue avec un demi-paquet. On peut aussi jouer en « bataille inversée » où la plus petite carte gagne.",
+    astuce:"Aucune stratégie, c'est justement l'idéal pour occuper un enfant en salle d'attente ou l'initier aux valeurs des cartes sans prise de tête."
+  },
+  {
+    id:"bataille-corse", cat:"speed", pmin:2, pmax:6, joueurs:"2–6", duree:"15–30 min", diff:"facile",
+    pitch:"Rien à voir avec la bataille classique : un jeu de réflexes trépidant où il faut taper sur le tas au bon moment sans se tromper.",
+    but:"Récupérer toutes les cartes en remportant les « tapes » et en réussissant les défis imposés par les figures.",
+    deroule:[
+      "Distribue toutes les cartes, faces cachées. Chacun son tour, on retourne une carte sur un tas central en comptant à voix haute « As, 2, 3… ».",
+      "Si la carte retournée correspond au chiffre annoncé (ex. on dit « 3 » et un 3 sort), tout le monde tape le tas : le dernier à taper le ramasse.",
+      "Les figures et As déclenchent un défi : le joueur suivant doit sortir une figure/As en un nombre d'essais limité (As : 4, Roi : 3, Dame : 2, Valet : 1).",
+      "S'il échoue, celui qui a posé la figure ramasse tout le tas. S'il réussit, c'est au tour suivant de relever le défi.",
+      "On tape aussi sur les « sandwichs » (deux cartes identiques séparées par une autre) et les doublons, selon les règles convenues."
+    ],
+    variante:"Ajoute des règles de tape maison (suite de 3 cartes, total de 10…) pour pimenter. Attention aux fausses tapes qui pénalisent.",
+    astuce:"Garde une main au-dessus du tas, prête à taper — mais une tape à tort te fait ramasser des cartes. C'est un jeu de nerfs autant que de vitesse."
+  },
+  {
+    id:"tas-de-merde", cat:"speed", pmin:3, pmax:10, joueurs:"3–10", duree:"20–30 min", diff:"facile",
+    pitch:"Bruyant et hilarant. On fait tourner les cartes, et dès qu'on a un carré, on tape le tas central. Le dernier ramasse les « kilos ».",
+    but:"Terminer avec le MOINS de « kilos de merde » (cartes pénalité) possible.",
+    deroule:[
+      "Selon le nombre de joueurs, on ne garde que certaines valeurs (à 4 : Rois, Dames, Valets, 10). Chacun reçoit 4 cartes, le reste forme le tas central.",
+      "Tous en même temps, chacun passe une carte à son voisin de gauche, en continu.",
+      "Dès qu'un joueur réunit 4 cartes identiques, il tape discrètement le tas central. Les autres doivent l'imiter au plus vite.",
+      "Le dernier à taper pioche une carte du tas et la pose devant lui : c'est ses « kilos » (le 5 vaut 5, le Roi 13, l'As 100…).",
+      "Piocher un 7 = « chasse d'eau » : on efface tous ses kilos accumulés ! On joue le nombre de manches convenu, le moins chargé gagne."
+    ],
+    variante:"La feinte est autorisée : fais semblant de taper alors que tu n'as pas de carré — ceux qui tombent dans le panneau prennent un kilo.",
+    astuce:"Surveille les mains des autres autant que la tienne : dès que quelqu'un ralentit, il a peut-être son carré. La tape se joue à la milliseconde."
+  },
+  {
+    id:"speed", cat:"speed", pmin:2, pmax:2, joueurs:"2", duree:"5–10 min", diff:"facile",
+    pitch:"Un duel de vitesse pure : les deux joueurs jouent EN MÊME TEMPS, sans tour, pour vider leur main le plus vite possible.",
+    but:"Se débarrasser de toutes ses cartes avant l'adversaire.",
+    deroule:[
+      "Chaque joueur a une pioche et une main de plusieurs cartes. Deux cartes sont posées face cachée au centre.",
+      "Au top, on retourne les deux cartes centrales simultanément : ce sont les deux piles de jeu.",
+      "Chacun pose, aussi vite qu'il peut et sans attendre son tour, une carte de sa main de valeur immédiatement supérieure ou inférieure à une pile centrale.",
+      "On complète sa main à 5 cartes en piochant en continu.",
+      "Si les deux joueurs sont bloqués, on retourne deux nouvelles cartes centrales. Premier à vider main + pioche gagne."
+    ],
+    variante:"Existe en version commercialisée (Speed, Jungle Speed est différent). Avec un 52 classique, la règle ci-dessus fonctionne parfaitement.",
+    astuce:"Garde les yeux sur les DEUX piles centrales en permanence. La vitesse vient de l'anticipation : repère ta prochaine carte pendant que tu poses l'actuelle."
+  },
+
+  // ───────── BLUFF & AMBIANCE ─────────
+  {
+    id:"menteur", cat:"bluff", pmin:3, pmax:8, joueurs:"3–8", duree:"15–20 min", diff:"facile",
+    pitch:"Le jeu du bluff par excellence. On se débarrasse de ses cartes en annonçant ce qu'on pose… en mentant si besoin. Gare à qui crie « Menteur ! ».",
+    but:"Être le premier à se débarrasser de toutes ses cartes, quitte à bluffer.",
+    deroule:[
+      "Toutes les cartes distribuées. Le premier joueur pose une ou plusieurs cartes FACE CACHÉE en annonçant leur valeur (ex. « deux Rois »).",
+      "Le joueur suivant doit poser des cartes de la valeur imposée (ou juste au-dessus selon la variante), en annonçant — vrai ou faux.",
+      "À tout moment, quelqu'un peut crier « Menteur ! ». On retourne alors les dernières cartes posées.",
+      "Si le joueur avait menti, il ramasse tout le tas. S'il disait vrai, c'est l'accusateur qui ramasse tout.",
+      "Celui qui a raison relance. Premier à ne plus avoir de cartes gagne."
+    ],
+    variante:"Version « annonce libre » où on peut poser n'importe quelle valeur à condition de l'annoncer. Version où seule la couleur (rouge/noir) est annoncée.",
+    astuce:"Mens quand le tas est petit (peu à perdre si tu te fais prendre) et joue franc quand il est gros. Observe qui transpire : le bluff se lit sur les visages."
+  },
+  {
+    id:"pouilleux", cat:"bluff", pmin:2, pmax:8, joueurs:"2–8", duree:"10–15 min", diff:"facile",
+    note:"Retire un Valet (51 cartes)",
+    pitch:"Aussi appelé Mistigri ou Valet noir. On se débarrasse de ses paires, et surtout : ne reste JAMAIS avec le Valet solitaire en main !",
+    but:"Ne pas être le dernier joueur à détenir le « pouilleux », le valet dépareillé, à la fin de la partie.",
+    deroule:[
+      "Retire un valet du jeu (souvent le valet de trèfle) : il en reste un dépareillé, le pouilleux. Distribue tout.",
+      "Chacun écarte immédiatement toutes les paires qu'il a en main (deux cartes de même valeur).",
+      "À tour de rôle, on pioche une carte AU HASARD dans la main du voisin de gauche (cachée).",
+      "Si cette carte forme une paire avec une carte de sa main, on l'écarte aussitôt.",
+      "On continue jusqu'à ce que toutes les paires soient tombées. Le malheureux qui reste avec le pouilleux a perdu."
+    ],
+    variante:"On peut retirer une dame à la place et jouer avec la dame de pique comme carte maudite. Version « à gages » où le perdant doit relever un défi.",
+    astuce:"Quand tu tends ta main au suivant, mets discrètement en avant le pouilleux : bien présenté, quelqu'un finira par te le prendre."
+  },
+  {
+    id:"8-americain", cat:"bluff", pmin:2, pmax:7, joueurs:"2–7", duree:"15–20 min", diff:"facile",
+    pitch:"L'ancêtre direct du Uno, avec un simple jeu de 52. On enchaîne les cartes par couleur ou valeur, avec des cartes spéciales qui piègent les adversaires.",
+    but:"Être le premier à se débarrasser de toutes ses cartes.",
+    deroule:[
+      "Distribue 5 à 8 cartes par joueur. Retourne une carte au centre pour lancer la défausse ; le reste est la pioche.",
+      "À ton tour, pose une carte de la même couleur OU de la même valeur que celle du dessus de la défausse.",
+      "Si tu ne peux pas jouer, tu pioches une carte (et passes si elle ne se joue pas).",
+      "Les 8 sont des jokers : joue-les sur n'importe quoi et impose la couleur suivante. Selon les règles : l'As fait passer le tour, le 7 fait piocher, le Valet change de sens…",
+      "Premier à ne plus avoir de cartes gagne la manche."
+    ],
+    variante:"Chaque groupe a ses cartes spéciales maison. Fixe-les clairement au début pour éviter les disputes en cours de partie.",
+    astuce:"Garde tes 8 pour te sortir d'un blocage de couleur au pire moment. Compte les couleurs déjà beaucoup jouées pour ne pas rester coincé."
+  },
+  {
+    id:"cochon", cat:"bluff", pmin:3, pmax:8, joueurs:"3–8", duree:"10 min", diff:"facile",
+    pitch:"Simplissime et redoutable pour les fous rires : réunis 4 cartes identiques et pose ton doigt sur ton nez sans rien dire. Le dernier à suivre est le cochon.",
+    but:"Ne jamais être le dernier à poser son doigt sur son nez.",
+    deroule:[
+      "Prends autant de « carrés » (4 cartes de même valeur) que de joueurs, mélange-les. Distribue 4 cartes chacun.",
+      "Tous en même temps, chacun passe une carte à son voisin de gauche, en rythme régulier.",
+      "Dès qu'un joueur a 4 cartes identiques, il arrête discrètement de jouer et pose son doigt sur son nez, sans un mot.",
+      "En voyant ça, les autres doivent l'imiter au plus vite, même sans avoir de carré.",
+      "Le dernier à poser son doigt sur son nez perd la manche (il gagne une lettre du mot C-O-C-H-O-N)."
+    ],
+    variante:"On accumule les lettres : le premier à écrire « COCHON » a définitivement perdu. Version silencieuse totale pour maximiser le suspense.",
+    astuce:"Le génie du jeu : tu peux gagner sans carré, juste en remarquant que les autres se touchent le nez. Reste toujours en alerte sur le groupe, pas seulement sur tes cartes."
+  },
+
+  // ───────── AMBIANCE & SOIRÉE ─────────
+  {
+    id:"le-99", cat:"ambiance", pmin:2, pmax:10, joueurs:"2–10", duree:"15–20 min", diff:"facile",
+    note:"3 jetons (vies) par joueur",
+    pitch:"Le jeu d'addition redoutable : on empile les cartes en additionnant à voix haute, sans jamais dépasser 99. Celui qui craque perd une vie.",
+    but:"Ne PAS être le joueur qui fait dépasser 99 au total commun. Le dernier joueur à conserver des vies gagne.",
+    deroule:[
+      "Chaque joueur reçoit 3 cartes et 3 jetons (vies). Le total commun démarre à 0.",
+      "À ton tour : pose une carte au centre, ajoute sa valeur au total, ANNONCE le nouveau total à voix haute, puis pioche pour rester à 3 cartes en main.",
+      "Cartes spéciales : le Roi met le total à 99 direct. Le 10 vaut +10 ou −10 au choix. L'As vaut +1 ou +11. Le 4 inverse le sens du jeu. Le 9 ne change pas le total (carte de survie). Les autres = leur valeur (figures = 10).",
+      "Si tu ne peux jouer AUCUNE carte sans dépasser 99, tu perds une vie et le total repart à 0.",
+      "Plus de jetons = éliminé. Le dernier survivant remporte la partie."
+    ],
+    variante:"Version « règles maison » : celui qui perd une manche invente une nouvelle règle temporaire (interdit de parler, la Dame saute un tour…). C'est aussi un grand classique des jeux à boire.",
+    astuce:"Garde toujours un Roi ou un 10 (en négatif) sous le coude : c'est ta bouée quand le total frôle 99. Compte les cartes de survie déjà passées pour savoir si le danger est proche."
+  },
+  {
+    id:"yaniv", cat:"ambiance", pmin:2, pmax:8, joueurs:"2–8", duree:"20–30 min", diff:"facile",
+    note:"2 jokers optionnels",
+    pitch:"Le jeu israélien qui rend accro. On se défausse pour alléger sa main, et dès qu'on a 7 points ou moins, on crie « Yaniv ! »… en espérant ne pas se faire coiffer.",
+    but:"Avoir la main de plus faible valeur. On marque le moins de points possible ; premier à dépasser 200 est éliminé.",
+    deroule:[
+      "5 cartes par joueur, une pioche et une défausse au centre. Valeurs : As = 1, chiffres = leur valeur, figures = 10, joker = 0.",
+      "À ton tour : défausse une carte seule OU une combinaison (paire, brelan, carré, ou suite de 3+ de même couleur), puis pioche 1 carte (dans la pioche ou la dernière carte de la défausse).",
+      "Si, au début de ton tour, ta main vaut 7 points ou moins, tu peux crier « Yaniv ! » : tout le monde dévoile sa main.",
+      "Si tu as bien la plus faible main, tu marques 0 et les autres encaissent leurs points restants. Mais si un joueur a autant ou moins que toi (« Assaf »), c'est TOI qui prends 30 points de pénalité.",
+      "Les manches s'additionnent. Astuce des paliers : atteindre pile 100 ou 200 points te fait redescendre de 50."
+    ],
+    variante:"Le seuil pour annoncer peut passer à 5 ou 9 points. On peut autoriser à rejouer la carte qu'on vient de piocher si elle est identique à la défausse, pour accélérer.",
+    astuce:"Ne crie pas Yaniv trop tôt : un Assaf te coûte 30 points d'un coup. Défausse tes figures en priorité et surveille ce que les autres récupèrent dans la défausse pour deviner leurs combinaisons."
+  },
+  {
+    id:"cabo", cat:"ambiance", pmin:2, pmax:6, joueurs:"2–6", duree:"20 min", diff:"moyen",
+    pitch:"Un jeu de mémoire et de bluff : tes 4 cartes sont face cachée, tu n'en connais que 2 au départ. Baisse ton total à l'aveugle et crie « Cabo ! » au bon moment.",
+    but:"Avoir le total de cartes le plus BAS. Tout repose sur la mémoire de tes propres cartes cachées.",
+    deroule:[
+      "Chaque joueur reçoit 4 cartes posées face cachée en carré devant lui. Au départ, tu as le droit de regarder secrètement 2 d'entre elles — mémorise-les !",
+      "À ton tour : pioche une carte. Soit tu l'échanges avec une de tes cartes cachées (que tu défausses), soit tu la défausses directement.",
+      "L'objectif est de remplacer tes grosses cartes par des petites, de mémoire, sans jamais les revoir.",
+      "Certaines cartes déclenchent un pouvoir (revoir une de tes cartes, espionner celle d'un adversaire, échanger deux cartes) selon les conventions fixées au départ.",
+      "Quand tu penses avoir le plus petit total, tu cries « Cabo ! » : chacun joue un dernier tour, puis on révèle tout. Le plus bas total gagne la manche."
+    ],
+    variante:"Existe en boîte dédiée avec des pouvoirs intégrés, mais se joue très bien avec un 52 classique : fixe juste les pouvoirs à l'avance (ex. Valet = espionner, Dame = échanger).",
+    astuce:"La mémoire fait tout : ne remplace jamais une carte dont tu as oublié la valeur. Crier Cabo trop tôt est risqué — un adversaire discret peut avoir encore plus bas que toi."
+  },
+  {
+    id:"mao", cat:"ambiance", pmin:3, pmax:8, joueurs:"3–8", duree:"20–30 min", diff:"moyen",
+    pitch:"Le jeu le plus déroutant qui soit : on n'a PAS le droit d'expliquer les règles aux nouveaux. Ils doivent les deviner à force de pénalités. Fou rire garanti.",
+    but:"Se débarrasser de ses cartes… tout en découvrant les règles secrètes par déduction, sans qu'on te les explique.",
+    deroule:[
+      "Un meneur qui connaît les règles distribue 5 à 7 cartes. La base ressemble au 8 américain : on pose une carte de même couleur ou même valeur que la précédente.",
+      "Règle d'or : le meneur n'explique JAMAIS les règles cachées. Les nouveaux les découvrent par essais et erreurs.",
+      "Des règles secrètes existent : prononcer une formule en jouant certaines cartes, ne pas dire « merci », rester silencieux sauf autorisation, taper la table sur un As…",
+      "À chaque infraction, le meneur annonce seulement « pénalité ! » et fait piocher une carte, sans dire quelle règle a été enfreinte.",
+      "Premier à se débarrasser de ses cartes gagne (souvent en disant « Mao ! »)."
+    ],
+    variante:"Le gagnant d'une manche peut inventer une nouvelle règle secrète qu'il garde pour lui. Le jeu devient de plus en plus délirant au fil des parties.",
+    astuce:"Observe TOUT — les gestes, les mots, l'ordre des actions. C'est un jeu qui vit par l'ambiance et le fou rire des débutants perdus : reste bon enfant, l'objectif n'est pas d'humilier mais de faire rire."
+  },
+
+  // ───────── JEUX À BOIRE ─────────
+  {
+    id:"pyramide-boire", cat:"boire", pmin:3, pmax:10, joueurs:"3–10", duree:"10–15 min", diff:"facile",
+    note:"De quoi boire (alcool ou soft) — à consommer avec modération",
+    pitch:"Bluff et mémoire : tu distribues des gorgées selon les cartes que tu as en main… ou que tu prétends avoir. Tout le sel est dans le mytho.",
+    but:"Faire boire les autres un maximum, en ayant les bonnes cartes ou en bluffant sans se faire griller.",
+    deroule:[
+      "Chaque joueur reçoit 4 cartes face cachée : il les regarde quelques secondes, les mémorise, puis les repose face cachée sans les remontrer.",
+      "Construis une pyramide de 15 cartes face cachée : 5 à la base, puis 4, 3, 2 et 1 au sommet.",
+      "On retourne les cartes de la pyramide une par une, de la base vers le sommet. Les gorgées montent par étage : 1 en bas, puis 2, 3, 4, et 5 (ou cul sec) au sommet.",
+      "Quand une carte est retournée, si tu as la même valeur en main, tu peux désigner quelqu'un qui boit le nombre de gorgées de l'étage. Tu peux aussi bluffer et prétendre l'avoir.",
+      "La cible peut accepter et boire… ou crier « menteur ! ». Si tu disais vrai, elle boit double ; si tu bluffais, c'est toi qui bois double."
+    ],
+    variante:"« Grande Pyramide » (base de 6) pour les grands groupes. Se joue évidemment très bien avec des softs : le bluff reste le même, on distribue des « gages » à la place.",
+    astuce:"Garde tes vraies correspondances pour les étages hauts (4-5 gorgées) : c'est là que ça fait mal. Tente le bluff quand l'enjeu est bas et que personne ne te surveille."
+  },
+  {
+    id:"le-cercle", cat:"boire", pmin:3, pmax:10, joueurs:"3–10", duree:"20–40 min", diff:"facile",
+    note:"Un grand verre au centre + de quoi boire — avec modération",
+    pitch:"Aussi appelé la Cible, le King's Cup ou Ring of Fire. Les cartes forment un anneau autour d'un verre : chaque carte piochée déclenche une règle ou une action.",
+    but:"Survivre aux actions des cartes… et surtout ne pas être celui qui tire le dernier Roi et vide le verre central.",
+    deroule:[
+      "Pose un grand verre vide au centre de la table. Étale tout le paquet face cachée en cercle fermé autour (la « cible »). Chacun a son propre verre à côté.",
+      "À tour de rôle, chacun pioche une carte du cercle et exécute l'action associée à sa valeur.",
+      "Grille classique : As = cascade (tout le monde boit en chaîne), 2 = tu distribues 2 gorgées, 3 = tu bois, 4 = le sol (dernier à toucher le sol boit), 5 = les gars, 6 = les filles, 7 = le ciel (dernier à lever la main), 8 = binôme, 9 = la rime, 10 = catégories.",
+      "Valet = tu inventes une règle, Dame = maître des questions. Roi = tu verses un peu de ta boisson dans le verre central.",
+      "Le joueur qui tire le 4ᵉ Roi boit le verre central (le mélange…) : la partie est terminée."
+    ],
+    variante:"Chaque groupe a sa propre grille d'actions par carte : mettez-vous d'accord AVANT de commencer. Règle bonus fréquente : casser le cercle de cartes = tu bois.",
+    astuce:"Fixe la signification de chaque carte avant la première pioche, sinon chaque tour tourne au débat. La version soft marche très bien en remplaçant « boire » par un petit gage."
+  },
+  {
+    id:"le-bus", cat:"boire", pmin:2, pmax:8, joueurs:"2–8", duree:"20–30 min", diff:"facile",
+    note:"De quoi boire — avec modération",
+    pitch:"Ride the Bus : trois phases qui montent en tension. Le moins chanceux finit par « monter dans le bus » pour une punition finale qui peut s'éterniser.",
+    but:"Ne pas terminer conducteur du bus, celui qui subit la dernière épreuve (et boit le plus).",
+    deroule:[
+      "Phase 1 – devinettes : chaque joueur reçoit 4 cartes une par une en devinant à chaque fois — rouge ou noir, plus ou moins que la 1re, entre ou dehors, puis la couleur (♠♥♦♣). Chaque erreur = tu bois.",
+      "Phase 2 – la pyramide : monte une pyramide de 15 cartes (5-4-3-2-1). On la retourne étage par étage ; si tu as la carte en main, tu distribues des gorgées (avec bluff possible, comme à La Pyramide).",
+      "À la fin de la pyramide, le joueur qui a gardé le plus de cartes en main « monte dans le bus ».",
+      "Phase 3 – le bus : on aligne des cartes face cachée ; le conducteur devine chacune (rouge/noir, plus/bas…). À la moindre erreur, il boit et recommence toute la ligne depuis le début.",
+      "Il « descend du bus » seulement quand il enchaîne toute la ligne sans une seule erreur."
+    ],
+    variante:"Version courte : on s'arrête à la fin de la phase 2. La phase 3 peut être très longue selon la (mal)chance — fixe une limite si besoin.",
+    astuce:"Garde tes correspondances pour la pyramide plutôt que de les gâcher en phase 1. En phase 3, joue les probas : annonce « plus bas » sur une carte haute, « plus haut » sur une basse."
+  },
+  {
+    id:"le-pmu", cat:"boire", pmin:3, pmax:10, joueurs:"3–10", duree:"10 min", diff:"facile",
+    note:"De quoi boire — avec modération",
+    pitch:"Une course de chevaux improvisée avec les 4 As. On parie sur son cheval, on retourne des cartes pour les faire avancer, et les mauvais parieurs trinquent.",
+    but:"Parier sur le bon « cheval » (l'As d'une couleur) qui franchit la ligne d'arrivée en premier.",
+    deroule:[
+      "Sors les 4 As et aligne-les en colonne de départ : ce sont les 4 chevaux (un par couleur). Le reste forme la pioche.",
+      "Pose quelques cartes face cachée en ligne à côté du parcours : ce sont les « obstacles », révélés au fur et à mesure que les chevaux avancent.",
+      "Chaque joueur parie sur la couleur du cheval qu'il croit gagnant (et le nombre de gorgées qu'il distribuera / boira selon le résultat).",
+      "On retourne les cartes de la pioche une par une : la couleur de chaque carte fait avancer le cheval correspondant d'une case.",
+      "Quand un cheval atteint un obstacle, on retourne la carte-obstacle : sa couleur fait reculer ce cheval d'une case. Le premier cheval à l'arrivée décide qui distribue et qui boit."
+    ],
+    variante:"Mille règles maison sur les mises et les obstacles. Version soft : les perdants piochent un petit gage plutôt qu'une gorgée.",
+    astuce:"C'est du pur hasard : tout le plaisir est dans les paris et les rebondissements des obstacles qui renversent la course au dernier moment. Mise gros pour l'ambiance, pas pour gagner."
+  },
+
+  // ───────── PARI & CASINO ─────────
+  {
+    id:"poker-holdem", cat:"casino", pmin:2, pmax:10, joueurs:"2–10", duree:"variable", diff:"expert",
+    note:"Jetons nécessaires",
+    pitch:"La variante reine du poker. Deux cartes en main, cinq au centre : bluff, calcul et lecture des adversaires à travers 4 tours d'enchères.",
+    but:"Remporter les jetons misés, soit en ayant la meilleure combinaison de 5 cartes, soit en faisant coucher tout le monde par le bluff.",
+    deroule:[
+      "Un bouton « donneur » tourne à chaque main. Les deux joueurs à sa gauche posent les mises forcées (petite et grosse blinde).",
+      "Chaque joueur reçoit 2 cartes fermées. Premier tour d'enchères (se coucher / suivre / relancer).",
+      "Le « flop » : 3 cartes communes retournées au centre. Deuxième tour d'enchères.",
+      "La « turn » (4ᵉ carte commune) puis la « river » (5ᵉ), chacune suivie d'un tour d'enchères.",
+      "Abattage : chacun forme sa meilleure main de 5 cartes avec ses 2 cartes + les 5 communes. La plus forte rafle le pot."
+    ],
+    variante:"Ordre des mains (du plus fort) : quinte flush, carré, full, couleur, suite, brelan, double paire, paire, carte haute. Autres variantes : Omaha (4 cartes en main), stud.",
+    astuce:"Le poker se gagne autant sur les cartes que sur la psychologie. Mise gros avec une bonne main pour faire payer, et n'aie pas peur de te coucher : la discipline bat l'ego sur le long terme."
+  },
+  {
+    id:"poker-ferme", cat:"casino", pmin:2, pmax:6, joueurs:"2–6", duree:"variable", diff:"moyen",
+    note:"Jetons nécessaires",
+    pitch:"Le poker « à l'ancienne », sans cartes communes. Cinq cartes en main, un seul échange, et des enchères. Plus simple à mettre en place que le Hold'em.",
+    but:"Avoir la meilleure combinaison de 5 cartes à l'abattage, ou faire coucher les autres.",
+    deroule:[
+      "Chaque joueur reçoit 5 cartes fermées. Premier tour d'enchères.",
+      "Chaque joueur peut échanger de 0 à 3 cartes (parfois 4) contre de nouvelles piochées.",
+      "Deuxième tour d'enchères après l'échange.",
+      "Abattage : on compare les mains, la meilleure combinaison de 5 cartes gagne le pot.",
+      "Même hiérarchie de mains que le Hold'em (de la carte haute à la quinte flush)."
+    ],
+    variante:"Idéal pour initier au poker sans la complexité des cartes communes. On peut jouer avec des allumettes ou des bonbons en guise de jetons.",
+    astuce:"Le nombre de cartes qu'un joueur échange est un énorme indice : garder ses 5 cartes signale une main déjà forte (ou un gros bluff). Observe et adapte."
+  },
+  {
+    id:"blackjack", cat:"casino", pmin:2, pmax:7, joueurs:"2–7 + banque", duree:"variable", diff:"moyen",
+    note:"Jetons ; un croupier",
+    pitch:"Le « 21 » des casinos. Chaque joueur affronte la banque : approcher 21 le plus près possible, sans jamais le dépasser.",
+    but:"Battre la main du croupier en s'approchant de 21 sans « sauter » (dépasser).",
+    deroule:[
+      "Un joueur fait le croupier (la banque). Chaque joueur mise, puis reçoit 2 cartes. Le croupier en a une visible, une cachée.",
+      "Valeurs : les figures valent 10, l'As vaut 1 ou 11 au choix, les autres leur valeur.",
+      "Chaque joueur, à son tour, demande des cartes (« carte ! ») pour s'approcher de 21, ou s'arrête (« je reste »).",
+      "Dépasser 21 = « sauter » = mise perdue immédiatement.",
+      "Le croupier joue en dernier selon une règle fixe : il tire tant qu'il a moins de 17, s'arrête à 17 ou plus. On compare, le plus proche de 21 gagne."
+    ],
+    variante:"Un « blackjack » (As + figure en 2 cartes) est imbattable et paie davantage. Options avancées : doubler sa mise, séparer une paire (« split »).",
+    astuce:"Stratégie de base : tire tant que tu as 11 ou moins, réfléchis entre 12 et 16 selon la carte visible du croupier, reste à 17+. La banque a l'avantage, joue serré."
+  },
+  {
+    id:"baccara", cat:"casino", pmin:2, pmax:12, joueurs:"table", duree:"variable", diff:"facile",
+    note:"Jetons ; plusieurs jeux",
+    pitch:"Le jeu de James Bond. Presque aucune décision : on parie sur la main du Joueur, de la Banque ou l'égalité. Celle qui approche 9 l'emporte.",
+    but:"Parier sur la main (Joueur ou Banque) qui totalisera le plus près de 9.",
+    deroule:[
+      "Avant la donne, chaque parieur mise sur « Joueur », « Banque » ou « Égalité ».",
+      "Deux mains sont distribuées : la main « Joueur » et la main « Banque », 2 cartes chacune.",
+      "Valeurs : les figures et les 10 valent 0, l'As vaut 1, les autres leur valeur. On ne garde que le chiffre des unités du total (ex. 7+6=13 → 3).",
+      "Selon des règles fixes de tirage, une 3ᵉ carte peut être ajoutée à l'une ou l'autre main.",
+      "La main la plus proche de 9 gagne. Les paris sur le bon camp sont payés."
+    ],
+    variante:"Le « Punto Banco » est la version où le casino gère tout automatiquement. Le « Chemin de fer » laisse les joueurs tenir la banque à tour de rôle.",
+    astuce:"C'est le jeu de casino avec le moins de décisions et l'un des meilleurs pour le parieur : miser sur « Banque » est statistiquement le pari le plus sûr. « Égalité » est un piège qui paie gros mais tombe rarement."
+  },
+
+  // ───────── SOLO (RÉUSSITES) ─────────
+  {
+    id:"solitaire", cat:"solo", pmin:1, pmax:1, joueurs:"1", duree:"10–15 min", diff:"moyen",
+    pitch:"LA réussite culte de Windows (Klondike). Reconstituer les 4 familles de l'As au Roi en dépilant patiemment 7 colonnes.",
+    but:"Ranger les 52 cartes en 4 piles (une par couleur), de l'As au Roi, en haut du plateau.",
+    deroule:[
+      "Dispose 7 colonnes : 1 carte dans la première, 2 dans la deuxième… 7 dans la dernière. Seule la dernière carte de chaque colonne est face visible.",
+      "Le reste forme la pioche (le talon). Objectif : construire 4 fondations montantes (As, 2, 3… Roi) par couleur.",
+      "Dans les colonnes, empile les cartes en ordre DÉCROISSANT et en alternant les couleurs (rouge sur noir, noir sur rouge).",
+      "Déplacer une carte libère celle du dessous, que tu retournes. Une colonne vide n'accueille qu'un Roi.",
+      "Pioche dans le talon quand tu es bloqué. Tu gagnes si les 4 fondations sont complètes jusqu'au Roi."
+    ],
+    variante:"Version « pioche de 1 » (plus facile) ou « pioche de 3 » (plus dure). Le « Double solitaire » se joue à 2 en compétition sur des fondations communes.",
+    astuce:"Priorise le déblocage des grosses colonnes et ne monte pas une carte en fondation trop vite si elle peut encore te servir à ranger d'autres cartes dans les colonnes."
+  },
+  {
+    id:"freecell", cat:"solo", pmin:1, pmax:1, joueurs:"1", duree:"10–20 min", diff:"expert",
+    pitch:"La réussite des stratèges : toutes les cartes sont visibles dès le départ, et presque toutes les donnes sont gagnables. C'est du pur calcul.",
+    but:"Ranger les 52 cartes en 4 fondations montantes de l'As au Roi, par couleur.",
+    deroule:[
+      "Étale les 52 cartes FACE VISIBLE en 8 colonnes. En haut : 4 « cellules libres » (freecells) vides et 4 fondations vides.",
+      "Chaque cellule libre peut stocker temporairement UNE carte, pour te débloquer.",
+      "Dans les colonnes, empile en ordre décroissant et couleurs alternées, comme au solitaire classique.",
+      "Déplace les cartes une à une (ou par groupes si assez de cellules/colonnes vides) vers les colonnes ou les fondations.",
+      "Tu gagnes quand les 4 fondations sont complètes jusqu'au Roi."
+    ],
+    variante:"Le nombre de cellules libres peut être réduit pour augmenter la difficulté. Chaque donne est numérotée, ce qui permet de rejouer une grille précise.",
+    astuce:"Ne remplis pas tes 4 cellules libres n'importe comment : chacune occupée réduit ta capacité à déplacer des séquences. Vide une colonne dès que possible, c'est ton meilleur espace de manœuvre."
+  },
+  {
+    id:"pyramide", cat:"solo", pmin:1, pmax:1, joueurs:"1", duree:"5–10 min", diff:"facile",
+    pitch:"Une réussite rapide et satisfaisante : démonter une pyramide de cartes en associant les paires dont la somme fait 13.",
+    but:"Faire disparaître les 28 cartes de la pyramide en formant des paires qui totalisent 13.",
+    deroule:[
+      "Dispose 28 cartes face visible en pyramide : 1 carte en haut, puis 2, 3… jusqu'à 7 à la base, chaque carte recouvrant deux cartes du dessous.",
+      "Les 24 cartes restantes forment la pioche. Valeurs : As=1, figures Valet=11, Dame=12, Roi=13.",
+      "Associe deux cartes libres (non recouvertes) dont la somme fait 13 pour les retirer (ex. 8+5, Valet+2, Dame+As).",
+      "Le Roi vaut 13 à lui seul : il part sans partenaire.",
+      "Pioche pour t'aider quand tu es bloqué. Tu gagnes si la pyramide entière est démontée."
+    ],
+    variante:"On limite souvent à 3 passages de la pioche pour corser. Variante « TriPeaks » : trois petits pics au lieu d'une pyramide.",
+    astuce:"Regarde la pyramide AVANT de commencer : si une carte importante est coincée sous plusieurs cartes qui ont besoin d'elle, la donne est parfois imperdable… ou perdue d'avance."
+  },
+  {
+    id:"horloge", cat:"solo", pmin:1, pmax:1, joueurs:"1", duree:"5 min", diff:"facile",
+    pitch:"Une réussite 100 % hasard, hypnotique : on place les cartes autour d'un cadran d'horloge. Attention aux 4 Rois qui peuvent tout arrêter.",
+    but:"Placer chaque carte à sa position horaire avant que les 4 Rois ne soient tous retournés.",
+    deroule:[
+      "Distribue les 52 cartes en 13 tas de 4 cartes, faces cachées : 12 tas en cercle (comme un cadran) + 1 tas au centre.",
+      "Chaque position correspond à une valeur : 1h = As, 2h = 2… 11h = Valet, 12h = Dame, centre = Rois.",
+      "Retourne la carte du dessus du tas central. Place-la, face visible, sous le tas correspondant à sa valeur.",
+      "Prends alors la carte cachée du dessus de CE tas, et recommence : place-la sous le tas de sa valeur.",
+      "Tu gagnes si toutes les cartes trouvent leur place. Tu perds si le 4ᵉ Roi sort avant la fin (plus de carte à retourner)."
+    ],
+    variante:"Pas de vraie variante : c'est un jeu de pur hasard, parfait pour se vider la tête sans réfléchir.",
+    astuce:"Aucune stratégie possible, c'est le charme : statistiquement, tu ne gagnes qu'environ une partie sur 100. C'est un jeu de patience méditatif, pas un défi."
+  },
+  {
+    id:"golf", cat:"solo", pmin:1, pmax:1, joueurs:"1", duree:"5–10 min", diff:"facile",
+    pitch:"Une réussite express : on vide 7 colonnes en défaussant les cartes juste au-dessus ou juste en-dessous de la carte active.",
+    but:"Retirer un maximum de cartes des colonnes (idéalement toutes) sur la pile de défausse.",
+    deroule:[
+      "Dispose 35 cartes en 7 colonnes de 5, toutes faces visibles. Le reste forme la pioche ; retourne une carte pour lancer la défausse.",
+      "Tu peux poser sur la défausse toute carte libre (en bas d'une colonne) dont la valeur est juste au-dessus OU juste en-dessous de la carte de défausse.",
+      "Ex. sur un 7, tu peux poser un 6 ou un 8 ; puis sur ce 6, un 5 ou un 7, et ainsi de suite en chaîne.",
+      "Quand tu es bloqué, pioche une nouvelle carte de défausse et continue.",
+      "Le Roi bloque la chaîne (rien ne va au-dessus). Tu gagnes si tu vides toutes les colonnes."
+    ],
+    variante:"Certaines versions autorisent le « tour » (l'As se pose sur le Roi et inversement), rendant les enchaînements plus longs.",
+    astuce:"Planifie tes enchaînements : une longue chaîne bien vue (5-6-7-6-5…) peut vider une demi-colonne d'un coup. Ne pioche que lorsque tu as épuisé tous tes coups possibles."
+  },
+  {
+    id:"crapette", cat:"solo", pmin:2, pmax:2, joueurs:"2", duree:"20–30 min", diff:"expert",
+    note:"2 jeux de 52",
+    pitch:"Un duel de réussites en face-à-face, nerveux et malicieux : le premier à se débarrasser de ses cartes gagne, et on peut se corriger mutuellement.",
+    but:"Être le premier à vider sa « crapette » et ses cartes en les plaçant sur les piles communes.",
+    deroule:[
+      "Chaque joueur a son jeu de 52 (dos différents). Devant soi : une pile « crapette » de 13 cartes et une réserve.",
+      "Au centre se construisent des fondations communes (montantes par couleur, de l'As au Roi).",
+      "À ton tour, tu poses tes cartes sur les fondations ou en colonnes intermédiaires (décroissant, couleurs alternées), en priorité depuis ta crapette.",
+      "Si l'adversaire oublie un coup possible ou joue mal, tu peux crier « Crapette ! » et prendre la main.",
+      "Premier à écouler toute sa crapette gagne la manche."
+    ],
+    variante:"Règles maison nombreuses sur ce qui déclenche une « crapette ». Se joue souvent en plusieurs manches vu son intensité.",
+    astuce:"Surveille le jeu de l'adversaire autant que le tien : repérer SES coups ratés pour crier « Crapette » est aussi payant que bien jouer tes propres cartes."
+  },
+  {
+    id:"trente-et-un", cat:"bluff", pmin:2, pmax:9, joueurs:"2–9", duree:"10–15 min", diff:"facile",
+    pitch:"Un petit jeu de collection rapide : approcher 31 dans une seule couleur en échangeant des cartes, sans se faire éliminer.",
+    but:"Avoir la meilleure main d'une même couleur (le plus proche de 31), pour ne pas perdre sa « vie ».",
+    deroule:[
+      "Chaque joueur reçoit 3 cartes et démarre avec 3 vies (jetons). Trois cartes sont posées face visible au centre.",
+      "Valeurs dans une même couleur : As=11, figures=10, le reste sa valeur. On additionne uniquement les cartes d'une même couleur en main.",
+      "À ton tour, échange une (ou toutes) tes cartes avec celles du centre pour améliorer ton total dans une couleur.",
+      "Quand tu estimes ta main bonne, tu « frappes » : chacun joue un dernier tour, puis on dévoile.",
+      "Le plus petit total perd une vie. 31 pile est le maximum (« trente-et-un »). Dernier joueur avec des vies gagne."
+    ],
+    variante:"Trois cartes de même valeur (brelan) comptent parfois pour 30,5. Version « à gages » plutôt qu'à vies pour une ambiance plus légère.",
+    astuce:"Ne t'accroche pas à une couleur si le centre t'offre mieux ailleurs. Frappe quand tu as ~27+, mais méfie-toi : quelqu'un peut avoir un 31 caché."
+  },
+];
+
+// ───── RENDER ─────
+const cardsEl = document.getElementById('cards');
+const emptyEl = document.getElementById('empty');
+const metaEl = document.getElementById('filterMeta');
+const catFiltersEl = document.getElementById('catFilters');
+const playerFiltersEl = document.getElementById('playerFilters');
+
+let activeCat = 'all';
+let activePlayer = 'all';
+
+function buildChip(label, value, group) {
+  const b = document.createElement('button');
+  b.className = 'chip' + (value === 'all' ? ' active' : '');
+  b.textContent = label;
+  b.dataset.value = value;
+  b.dataset.group = group;
+  return b;
+}
+catFiltersEl.appendChild(buildChip('Toutes', 'all', 'cat'));
+Object.entries(CATS).forEach(([k, v]) => catFiltersEl.appendChild(buildChip(v, k, 'cat')));
+playerFiltersEl.appendChild(buildChip('Tous', 'all', 'player'));
+Object.entries(PLAYER_BUCKETS).forEach(([k, v]) => playerFiltersEl.appendChild(buildChip(v.label, k, 'player')));
+
+function metaBadges(g) {
+  let b = `<span class="badge badge-meta">👥 ${g.joueurs}</span>`;
+  b += `<span class="badge badge-meta">⏱ ${g.duree}</span>`;
+  b += `<span class="badge badge-diff-${g.diff}">${g.diff.charAt(0).toUpperCase()+g.diff.slice(1)}</span>`;
+  if (g.note) b += `<span class="badge badge-note">＋ matériel</span>`;
+  return b;
+}
+
+function renderCards() {
+  const filtered = GAMES.filter(g =>
+    (activeCat === 'all' || g.cat === activeCat) &&
+    (activePlayer === 'all' || PLAYER_BUCKETS[activePlayer].test(g))
+  );
+  cardsEl.innerHTML = '';
+  emptyEl.style.display = filtered.length === 0 ? 'block' : 'none';
+  filtered.forEach(g => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-name">${g.name || nameFromId(g.id)}</div>
+        <div class="card-arrow">›</div>
+      </div>
+      <div class="card-badges">${metaBadges(g)}</div>
+      <div class="card-pitch">${g.pitch}</div>
+    `;
+    card.addEventListener('click', () => openModal(g.id));
+    cardsEl.appendChild(card);
+  });
+  const n = filtered.length;
+  let parts = [];
+  if (activeCat !== 'all') parts.push(CATS[activeCat].replace(/^[^ ]+ /, ''));
+  if (activePlayer !== 'all') parts.push(PLAYER_BUCKETS[activePlayer].label + ' joueurs');
+  metaEl.textContent = parts.length ? `${n} jeu${n>1?'x':''} · ${parts.join(' · ')}` : `${n} jeux au total`;
+}
+
+// Human-readable names (since data uses id)
+const NAMES = {
+  belote:"Belote", "dame-pique":"Dame de Pique", president:"Président (Trou du cul)", whist:"Whist", barbu:"Barbu", ascenseur:"L'Ascenseur (Rikiki)",
+  "le-99":"Le 99", yaniv:"Yaniv", cabo:"Cabo", mao:"Mao",
+  "pyramide-boire":"La Pyramide", "le-cercle":"Le Cercle (la Cible)", "le-bus":"Le Bus", "le-pmu":"Le PMU",
+  rami:"Rami", "gin-rami":"Gin-Rami", kems:"Kems", canasta:"Canasta",
+  bataille:"Bataille", "bataille-corse":"Bataille Corse", "tas-de-merde":"Tas de merde", speed:"Speed",
+  menteur:"Menteur", pouilleux:"Pouilleux (Mistigri)", "8-americain":"8 Américain", cochon:"Cochon",
+  "poker-holdem":"Poker Texas Hold'em", "poker-ferme":"Poker fermé", blackjack:"Blackjack (21)", baccara:"Baccara",
+  solitaire:"Réussite (Solitaire)", freecell:"FreeCell", pyramide:"Pyramide", horloge:"L'Horloge", golf:"Golf",
+  crapette:"Crapette", "trente-et-un":"Trente-et-un"
+};
+function nameFromId(id){ return NAMES[id] || id; }
+GAMES.forEach(g => { if (!g.name) g.name = NAMES[g.id] || g.id; });
+
+// ───── MODAL ─────
+const modal = document.getElementById('modal');
+const modalCat = document.getElementById('modalCat');
+const modalTitle = document.getElementById('modalTitle');
+const modalBadges = document.getElementById('modalBadges');
+const modalBody = document.getElementById('modalBody');
+
+function openModal(id) {
+  const g = GAMES.find(x => x.id === id);
+  if (!g) return;
+  modalCat.textContent = CATS[g.cat];
+  modalTitle.textContent = g.name;
+  modalBadges.innerHTML = metaBadges(g);
+  let html = '';
+  if (g.note) html += `<div class="modal-section"><div class="matos">🃏 Matériel : ${g.note}.</div></div>`;
+  html += `
+    <div class="modal-section"><h3>🎯 But du jeu</h3><p>${g.but}</p></div>
+    <div class="modal-section"><h3>📋 Déroulé</h3><ol>${g.deroule.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+    <div class="modal-section"><h3>🔀 Variantes</h3><div class="variant">${g.variante}</div></div>
+    <div class="modal-section"><h3>💡 Le point clé</h3><div class="tip">${g.astuce}</div></div>
+  `;
+  modalBody.innerHTML = html;
+  modal.classList.add('open');
+  modal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const group = chip.dataset.group;
+    document.querySelectorAll(`.chip[data-group="${group}"]`).forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    if (group === 'cat') activeCat = chip.dataset.value;
+    else activePlayer = chip.dataset.value;
+    renderCards();
+  });
+});
+
+renderCards();
+</script>
+
+</body>
+</html>
